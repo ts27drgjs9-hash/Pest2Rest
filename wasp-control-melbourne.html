@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Wasp control","provider":{"@type":"LocalBusiness","name":"Pest2Rest","telephone":"+61401042325","email":"info@pest2rest.com.au","url":"https://pest2rest.com.au/","logo":"https://pest2rest.com.au/pest2rest-logo.png"},"areaServed":"Melbourne east, north-east and south-east","description":"Wasp nest removal and control in Melbourne\u2019s east, north-east and south-east. Species identification, safe treatment and advice to prevent re-nesting."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does wasp nest removal cost?", "acceptedAnswer": {"@type": "Answer", "text": "Wasp control starts from $149. We confirm your exact quote in writing after inspection, before any work starts."}}, {"@type": "Question", "name": "Can I remove a wasp nest myself?", "acceptedAnswer": {"@type": "Answer", "text": "We don’t recommend it. Wasps can sting repeatedly when disturbed, so it’s safest to call a professional."}}, {"@type": "Question", "name": "What if the nest is in my roof?", "acceptedAnswer": {"@type": "Answer", "text": "Nests in roof cavities are common. We assess access and the best method when we inspect, then confirm the plan with you."}}, {"@type": "Question", "name": "Do you treat hornets as well?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We identify the species on inspection and recommend the right treatment."}}, {"@type": "Question", "name": "When should I call 000?", "acceptedAnswer": {"@type": "Answer", "text": "Call 000 if someone has a severe reaction, such as facial or throat swelling, trouble breathing or feeling faint after a sting."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does wasp nest removal cost?", "acceptedAnswer": {"@type": "Answer", "text": "We confirm your exact quote in writing after inspection, before any work starts."}}, {"@type": "Question", "name": "Can I remove a wasp nest myself?", "acceptedAnswer": {"@type": "Answer", "text": "We don’t recommend it. Wasps can sting repeatedly when disturbed, so it’s safest to call a professional."}}, {"@type": "Question", "name": "What if the nest is in my roof?", "acceptedAnswer": {"@type": "Answer", "text": "Nests in roof cavities are common. We assess access and the best method when we inspect, then confirm the plan with you."}}, {"@type": "Question", "name": "Do you treat hornets as well?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We identify the species on inspection and recommend the right treatment."}}, {"@type": "Question", "name": "When should I call 000?", "acceptedAnswer": {"@type": "Answer", "text": "Call 000 if someone has a severe reaction, such as facial or throat swelling, trouble breathing or feeling faint after a sting."}}]}</script>
 <style>
 :root{--night:#111;--night-2:#2a2a2a;--amber-lt:#ffe67a;--sage:#e9e9e9;--ivory:#fff;--white:#fff;--navy:#111;--navy2:#2a2a2a;--amber:#ffd21f;--ink:#111;--body:#3b4252;--paper:#fff;--line:rgba(0,0,0,.09);--grey:linear-gradient(135deg,#6b7383,#4a5263);--sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--gutter:clamp(20px,5vw,48px)}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -62,7 +62,7 @@ section{padding:88px 0;scroll-margin-top:84px}
 .p2r{display:inline-flex;align-items:baseline;font-family:var(--serif);color:var(--night);line-height:1;white-space:nowrap;text-decoration:none;font-size:2rem}
 .slot{position:relative;display:inline-block;margin:0 .03em}
 .two{display:inline-block;color:#b86e00;transform-origin:50% 60%}
-.spd{position:absolute;left:50%;top:50%;width:2.2em;height:1.15em;margin:-.575em 0 0 -1.1em;opacity:0;pointer-events:none}
+.spd{position:absolute;left:50%;top:50%;width:1.7em;height:.9em;margin:-.45em 0 0 -.85em;opacity:0;pointer-events:none}
 .spd svg{display:block;width:100%;height:100%;overflow:visible}
 .lg{transform-box:fill-box;transform-origin:center}
 .flash,.ring{position:absolute;left:50%;top:50%;margin:0;pointer-events:none;opacity:0;scale:0}
@@ -366,6 +366,27 @@ footer .p2r .two{color:#1a9e3a!important}
 <main id="main">
 <div class="pg-hero">
   <div class="wrap">
+<style>
+.idbar-strip{background:#fff;border-bottom:1px solid #dfe6e0;padding:12px 0}
+.idbar{display:flex;align-items:center;gap:8px;max-width:720px;background:#fff;border:2px solid #1f6b3a;border-radius:999px;padding:5px 5px 5px 18px;box-shadow:0 6px 18px rgba(0,0,0,.08);margin:0 0 20px}
+.idbar-strip .idbar{margin:0}
+.idbar svg{width:20px;height:20px;flex:none}
+.idbar input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:1.05rem;padding:10px 4px;background:transparent;color:#1d2b22;-webkit-appearance:none;appearance:none}
+.idbar button{border:0;background:#1f6b3a;color:#fff;font:700 .95rem inherit;font-family:inherit;border-radius:999px;padding:11px 20px;cursor:pointer;flex:none}
+.idbar button:hover{background:#144a27}
+.idbar-lbl{display:block;font-weight:700;font-size:.9rem;margin:0 0 6px;color:#144a27}
+.call-fab{right:auto !important;left:80px !important;bottom:44px !important}@media(max-width:600px){.call-fab{right:auto !important;left:48px !important;bottom:36px !important}}
+
+/* compact spacing */
+section{padding:48px 0}
+@media(max-width:900px){section{padding:40px 0}}
+.pg-hero,.embed .pg-hero{padding:98px 0 34px}
+.pg-hero h1{margin-bottom:12px}
+.pg-hero p.lead{margin-bottom:18px}
+.crumbs{margin-bottom:10px}
+footer{padding:36px 0 20px}
+.foot-grid{margin-bottom:22px;gap:28px}
+</style><form class="idbar" action="pest-identification-melbourne.html" method="get" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="#1f6b3a" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input type="search" name="q" placeholder="Pest ID: search e.g. black ant" aria-label="Search the pest identification guide" autocomplete="off"><button type="submit">Search</button></form>
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / Wasp control</nav>
     <h1>Wasp nest control in Melbourne</h1>
     <p class="lead">Wasp nests near doors, roofs and sheds are a risk, especially for children and anyone with an allergy. Don’t try to remove a nest yourself. Call us and we’ll identify it and treat it safely.</p>
@@ -375,6 +396,9 @@ footer .p2r .two{color:#1a9e3a!important}
     </div>
   </div>
 </div>
+<section style="padding:32px 0 0"><div class="wrap"><figure class="pic"><img src="images/services/wasps-nest.jpg" alt="Wasps on a paper nest under a timber eave" width="1448" height="1086" loading="lazy"><figcaption>Illustrative photo: wasps on a paper nest under a timber eave.</figcaption></figure></div></section>
+<section style="padding:32px 0 0"><div class="wrap"><figure class="pic"><img src="images/services/wasps.jpg" alt="Illustrative photo of a wasp nest in a wall" width="1200" height="800" loading="lazy"><figcaption>Illustrative photo: a wasp nest in a wall.</figcaption></figure><figure class="pic"><img src="images/services/hornets.jpg" alt="Illustrative photo of a large paper nest under a timber eave" width="1200" height="800" loading="lazy"><figcaption>Illustrative photo: a large paper nest under a timber eave.</figcaption></figure></div></section>
+<section style="padding:0 0 16px"><div class="wrap"><div class="notice"><strong>Pricing:</strong> Wasp nest removal starts from $149. We confirm your exact quote in writing after inspection, before any work starts.</div></div></section>
 <section>
   <div class="wrap">
     <div class="prose">
@@ -390,12 +414,7 @@ footer .p2r .two{color:#1a9e3a!important}
           <li>Increased activity around food, drinks and bins</li>
         </ul>
       </div>
-      <div class="notice"><strong>Pricing:</strong> Wasp control starts from $149. We confirm your exact quote in writing after inspection, before any work starts.</div>
-<div class="jobs">
-<figure class="pic"><img src="images/jobs/bee-suit-garden.jpg" alt="Technician in a white protective bee suit working among plants in a garden" width="1000" height="1400" loading="lazy"><figcaption>Our technician in a protective bee suit, working in a garden.</figcaption></figure>
-<figure class="pic"><img src="images/jobs/bee-suit-shed.jpg" alt="Technician in a white protective suit and mask outside a shed" width="1000" height="1400" loading="lazy"><figcaption>Technician in full protective gear on site.</figcaption></figure>
-<figure class="pic"><img src="images/jobs/spray-suit-window.jpg" alt="Technician in a white protective suit spraying the window frames of a house with a backpack sprayer" width="1200" height="1600" loading="lazy"><figcaption>Treating the window frames with a backpack sprayer, in full protective gear.</figcaption></figure>
-<figure class="pic"><img src="images/jobs/spray-suit-walking.jpg" alt="Technician in a white protective suit with a backpack sprayer walking across a lawn to a screened house" width="1200" height="1600" loading="lazy"><figcaption>On site with a backpack sprayer, treating the outside of the home.</figcaption></figure>
+      <div class="jobs">
 </div>
       <h2>How we treat wasp nests</h2>
       <h3>1. Species check</h3>
@@ -416,7 +435,7 @@ footer .p2r .two{color:#1a9e3a!important}
     </div>
     <div class="prose">
       <h2>Frequently asked questions</h2>
-      <details><summary>How much does wasp nest removal cost?</summary><p>Wasp control starts from $149. We confirm your exact quote in writing after inspection, before any work starts.</p></details>
+      <details><summary>How much does wasp nest removal cost?</summary><p>We confirm your exact quote in writing after inspection, before any work starts.</p></details>
 <details><summary>Can I remove a wasp nest myself?</summary><p>We don’t recommend it. Wasps can sting repeatedly when disturbed, so it’s safest to call a professional.</p></details>
 <details><summary>What if the nest is in my roof?</summary><p>Nests in roof cavities are common. We assess access and the best method when we inspect, then confirm the plan with you.</p></details>
 <details><summary>Do you treat hornets as well?</summary><p>Yes. We identify the species on inspection and recommend the right treatment.</p></details>
@@ -452,6 +471,9 @@ footer .p2r .two{color:#1a9e3a!important}
           <li><a href="bee-control-melbourne.html">Bee control</a></li>
           <li><a href="possum-control-melbourne.html">Possum control</a></li>
           <li><a href="rodent-control-melbourne.html">Rat and mice control</a></li>
+          <li><a href="dead-animal-removal-melbourne.html">Dead animal removal</a></li>
+          <li><a href="bird-proofing-melbourne.html">Bird proofing</a></li>
+          <li><a href="pest-identification-melbourne.html">Pest identification</a></li>
         </ul>
       </div>
       <div>

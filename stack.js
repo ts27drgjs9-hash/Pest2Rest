@@ -33,9 +33,9 @@ var header=document.querySelector('header.site');
 var ticking=false,hh=64;
 function clamp(x){return x<0?0:x>1?1:x}
 cards.forEach(function(c){var d=document.createElement('u');d.className='u';d.setAttribute('aria-hidden','true');c.appendChild(d)});
-function measure(){hh=header?header.offsetHeight:64;var vh=window.innerHeight;cards.forEach(function(c){c.style.top=Math.min(hh,vh-c.offsetHeight)+'px'})}
+function measure(){hh=header?header.offsetHeight:64;var vh=window.innerHeight;cards.forEach(function(c){var H=c.offsetHeight;c.style.top=Math.min(hh-0.6*H,vh-H)+'px'})}
 function update(){
-  ticking=false;if(reduce)return;
+  ticking=false;return;
   var vh=window.innerHeight;
   for(var i=0;i<cards.length-1;i++){
     var nx=cards[i+1].getBoundingClientRect(),c=cards[i];

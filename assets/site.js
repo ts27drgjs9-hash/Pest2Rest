@@ -1,3 +1,53 @@
+/* Quote forms post to FormSubmit's standard endpoint (formsubmit.co/<address>), which
+   emails the enquiry and returns the visitor to this page with ?sent=1. The Google Ads
+   conversion (quote_form_submit) is pushed only on that return, and only when this browser
+   sent the form just before, so a plain visit to ?sent=1 counts nothing. */
+function quoteForms(forms, opts) {
+  var KEY = 'quoteSent';
+  function statusOf(form) { return form.querySelector('.form-status, .fstatus, #formStatus'); }
+  forms.forEach(function (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      var hp = form.querySelector('[name="_honey"]');
+      if (hp && hp.value) { return; }
+      function hidden(n, v) {
+        var i = form.querySelector('input[type="hidden"][name="' + n + '"]');
+        if (!i) { i = document.createElement('input'); i.type = 'hidden'; i.name = n; form.appendChild(i); }
+        i.value = v;
+      }
+      hidden('_subject', opts.subject);
+      hidden('_template', 'table');
+      hidden('_captcha', 'false');
+      var spot = form.id || (form.closest('[id]') || {}).id;
+      hidden('_next', location.origin + location.pathname + '?sent=1' + (spot ? '#' + spot : ''));
+      hidden('page', location.pathname);
+      var mail = form.querySelector('[name="email"]');
+      if (mail && mail.value) { hidden('_replyto', mail.value); }
+      var st = statusOf(form);
+      if (st) { st.textContent = 'Sending your enquiry...'; }
+      var b = form.querySelector('button[type="submit"]');
+      if (b) { b.disabled = true; }
+      try { sessionStorage.setItem(KEY, '1'); } catch (x) {}
+      form.setAttribute('method', 'POST');
+      form.setAttribute('action', 'https://formsubmit.co/' + opts.to);
+      HTMLFormElement.prototype.submit.call(form);
+    });
+  });
+  if (/[?&]sent=1(&|$)/.test(location.search)) {
+    var ok = false;
+    try { ok = sessionStorage.getItem(KEY) === '1'; sessionStorage.removeItem(KEY); } catch (x) {}
+    if (ok) {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: 'quote_form_submit', page_path: location.pathname });
+      forms.forEach(function (form) {
+        var st = statusOf(form);
+        if (st) { st.textContent = 'Thanks, your enquiry has been sent. We will reply with your written quote, usually within business hours.'; }
+      });
+    }
+    try { history.replaceState(null, '', location.pathname + location.hash); } catch (x) {}
+  }
+}
 (function(){
 var d=document,root=d.documentElement;root.classList.add('js');
 var mb=d.getElementById('menuBtn'),nl=d.getElementById('navLinks');
@@ -17,15 +67,7 @@ function em(s){return atob(s).split('').reverse().join('')}
 d.querySelectorAll('[data-em]').forEach(function(a){a.setAttribute('href','mailto:'+em(a.getAttribute('data-em')))});
 d.querySelectorAll('[data-emt]').forEach(function(s){s.textContent=em(s.getAttribute('data-emt'))});
 var TO=em('bW9jLm9vaGF5QG5haGt6b29tZWs='),MAIL=em('dWEubW9jLnRzZXIydHNlcEBvZm5p');
-d.querySelectorAll('form.q').forEach(function(form){var sending=false;
-form.addEventListener('submit',function(e){e.preventDefault();if(sending)return;if(!form.checkValidity()){form.reportValidity();return}
-function v(n){var x=form.querySelector('[name="'+n+'"]');return x?x.value.trim():''}
-if(v('_honey'))return;
-var st=form.querySelector('.fstatus');var btn=form.querySelector('button[type="submit"]');
-var f={_subject:'New quote request from Pest2Rest',_template:'table',_captcha:'false',service:v('svc'),suburb:v('suburb'),name:v('name'),phone:v('phone'),page:location.pathname};
-if(v('email')){f.email=v('email');f._replyto=v('email')}if(v('notes'))f.notes=v('notes');
-sending=true;if(btn)btn.disabled=true;if(st)st.textContent='Sending your enquiry...';
-fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(f)}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok||String(j.success)!=='true')throw new Error('send failed')})}).then(function(){window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'quote_form_submit',page_path:location.pathname});form.reset();if(st)st.textContent='Thanks, your enquiry has been sent. We will reply with your written quote, usually within business hours. Prefer to talk? Call 0401 042 325.'}).catch(function(){if(st)st.textContent='We could not send your enquiry. Please call 0401 042 325 or email '+MAIL+'.'}).then(function(){sending=false;if(btn)btn.disabled=false})})});
+quoteForms(d.querySelectorAll('form.q'),{to:TO,subject:'New quote request from Pest2Rest'});
 
 // Pest2Rest extras
 var sb=d.getElementById('searchBtn'),hs=d.getElementById('hsearch');
